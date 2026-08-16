@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproduciendo - NEBULA</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Estilos adicionales para el reproductor mejorado */
+        .player-page {
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .player-topbar {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .error-container {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .error-message {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #ff6b6b;
+        }
+        
+        #loadingText {
+            color: #fff;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+        
+        .spinner-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 1rem;
+        }
+        
+        .provider-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: rgba(108, 92, 231, 0.8);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body class="player-body">
+    <main class="player-page">
+        <div class="player-topbar">
+            <button id="playerBack" class="btn secondary">← Volver</button>
+            <h1 id="playerTitle" class="player-title">Película</h1>
+            <button id="playerFullscreen" class="btn secondary">⛶ Pantalla completa</button>
+        </div>
+
+        <div id="playerContainer" class="player-container">
+            <div id="playerLoading" class="spinner-container">
+                <div class="spinner"></div>
+                <p id="loadingText">Cargando reproductor...</p>
+            </div>
+            <div id="playerError" class="error-state hidden"></div>
+            <!-- IMPORTANTE: Eliminar el atributo sandbox o hacerlo muy permisivo -->
+            <iframe id="playerFrame" 
+                    class="player-frame hidden" 
+                    allowfullscreen 
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" 
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/player.js"></script>
+</body>
+</html>
